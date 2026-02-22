@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Lemon Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fefce8;
+            color: #1a1a1a;
+        }
+        header {
+            background-color: #495e57;
+            color: #f4ce14;
+            padding: 2rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.1rem;
+            color: #edefee;
+        }
+        nav {
+            background-color: #3a4a44;
+            padding: 1rem;
+            text-align: center;
+        }
+        nav a {
+            color: #f4ce14;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .hero {
+            background-color: #495e57;
+            color: #edefee;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2rem;
+            color: #f4ce14;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .content {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .content h2 {
+            color: #495e57;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #f4ce14;
+            padding-bottom: 0.5rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .menu-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #f4ce14;
+        }
+        .menu-card h3 {
+            color: #495e57;
+            margin-bottom: 0.5rem;
+        }
+        .menu-card .price {
+            color: #ee9972;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .api-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .api-section h3 {
+            color: #495e57;
+            margin-bottom: 0.5rem;
+        }
+        .api-section code {
+            background: #f0f0f0;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .api-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .api-section li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        footer {
+            background-color: #495e57;
+            color: #edefee;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Little Lemon</h1>
+        <p>Chicago's Finest Mediterranean Restaurant</p>
+    </header>
+    <nav>
+        <a href="/restaurant/">Home</a>
+        <a href="/restaurant/menu/">Menu API</a>
+        <a href="/restaurant/booking/tables/">Bookings API</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+    <section class="hero">
+        <h2>Welcome to Little Lemon</h2>
+        <p>
+            We are a family-owned Mediterranean restaurant focused on traditional 
+            recipes served with a modern twist. Enjoy our curated menu featuring 
+            the best flavors from the Mediterranean coast.
+        </p>
+    </section>
+    <section class="content">
+        <h2>Our Specialties</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h3>Greek Salad</h3>
+                <p>Fresh mixed greens, feta cheese, olives, and our house dressing.</p>
+                <p class="price">$12.99</p>
+            </div>
+            <div class="menu-card">
+                <h3>Bruschetta</h3>
+                <p>Toasted bread topped with tomatoes, garlic, and fresh basil.</p>
+                <p class="price">$7.99</p>
+            </div>
+            <div class="menu-card">
+                <h3>Grilled Fish</h3>
+                <p>Freshly caught fish grilled to perfection with lemon butter sauce.</p>
+                <p class="price">$20.00</p>
+            </div>
+            <div class="menu-card">
+                <h3>Lemon Dessert</h3>
+                <p>Our signature lemon dessert made from a cherished family recipe.</p>
+                <p class="price">$6.99</p>
+            </div>
+        </div>
+
+        <h2>API Endpoints</h2>
+        <div class="api-section">
+            <h3>Menu</h3>
+            <ul>
+                <li><code>GET /restaurant/menu/</code> - List all menu items</li>
+                <li><code>POST /restaurant/menu/</code> - Create a menu item</li>
+                <li><code>GET /restaurant/menu/&lt;id&gt;</code> - Get single menu item</li>
+                <li><code>PUT /restaurant/menu/&lt;id&gt;</code> - Update a menu item</li>
+                <li><code>DELETE /restaurant/menu/&lt;id&gt;</code> - Delete a menu item</li>
+            </ul>
+            <h3>Bookings (Authenticated)</h3>
+            <ul>
+                <li><code>GET /restaurant/booking/tables/</code> - List all bookings</li>
+                <li><code>POST /restaurant/booking/tables/</code> - Create a booking</li>
+                <li><code>GET /restaurant/booking/tables/&lt;id&gt;/</code> - Get single booking</li>
+                <li><code>PUT /restaurant/booking/tables/&lt;id&gt;/</code> - Update a booking</li>
+                <li><code>DELETE /restaurant/booking/tables/&lt;id&gt;/</code> - Delete a booking</li>
+            </ul>
+            <h3>Authentication</h3>
+            <ul>
+                <li><code>POST /auth/users/</code> - Register a new user</li>
+                <li><code>POST /auth/token/login/</code> - Get auth token</li>
+                <li><code>POST /auth/token/logout/</code> - Logout / destroy token</li>
+            </ul>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2024 Little Lemon Restaurant. All rights reserved.</p>
+    </footer>
+</body>
+</html>
